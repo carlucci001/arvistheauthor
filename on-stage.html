@@ -663,15 +663,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if(f.elements['_honey'].value) return;
     var E=f.elements; var name=E['name'].value.trim(), email=E['email'].value.trim();
     if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ s.style.color='rgb(150,50,30)'; s.textContent='Please enter your name and a valid email.'; return; }
-    var data={_subject:'Speaking Engagement Inquiry - '+name,_template:'table',_captcha:'false',_replyto:email,
-      name:name,email:email,organization:E['organization'].value,preferred_date:E['preferred_date'].value,
-      location:E['location'].value,audience:E['audience'].value,message:E['message'].value};
-    var btn=f.querySelector('button'); btn.disabled=true; s.style.color='rgb(76,68,54)'; s.textContent='Sending...';
-    fetch('https://formsubmit.co/ajax/arvistheauthor@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
-      .then(function(x){ if(x.ok && String(x.j.success)!=='false'){ f.reset(); s.style.color='rgb(40,100,50)'; s.textContent='Thank you. Your inquiry was sent to Arvis.'; } else { throw 0; } })
-      .catch(function(){ s.style.color='rgb(150,50,30)'; s.innerHTML='Sorry, that did not go through. Please email <a href="mailto:arvistheauthor@gmail.com?subject=Speaking%20Engagement%20Inquiry">arvistheauthor@gmail.com</a>.'; })
-      .finally(function(){ btn.disabled=false; });
+    var lines=['Name: '+name,'Email: '+email,'Organization: '+E['organization'].value,'Preferred date: '+E['preferred_date'].value,
+      'Location: '+E['location'].value,'Audience: '+E['audience'].value,'','About the event:',E['message'].value];
+    var url='mailto:arvistheauthor@gmail.com?subject='+encodeURIComponent('Speaking Engagement Inquiry - '+name)+'&body='+encodeURIComponent(lines.join('\n'));
+    window.location.href=url;
+    s.style.color='rgb(40,100,50)'; s.textContent='Your email app is opening with your inquiry filled in. Press Send to deliver it to Arvis.';
   });
 })();
 </script>
