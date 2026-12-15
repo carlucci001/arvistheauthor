@@ -625,10 +625,56 @@ document.addEventListener('DOMContentLoaded', function () {
         <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px;">
           <a href="https://www.gatherhear.com" target="_blank" rel="noopener" class="scp0" style="display: inline-block; padding: 15px 34px; background: var(--accent, #c9a25a); color: rgb(22, 19, 15); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: transform 0.3s, box-shadow 0.3s;">About Gather Hear</a>
           <a href="/books" style="display: inline-block; padding: 15px 34px; border: 1px solid rgba(29, 25, 18, 0.3); color: rgb(29, 25, 18); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;">The Book</a>
+          <a href="/on-stage" onclick="var t=document.getElementById('book-arvis');if(t){event.preventDefault();t.scrollIntoView({behavior:'smooth'});}" style="display: inline-block; padding: 15px 34px; border: 1px solid rgba(29, 25, 18, 0.3); color: rgb(29, 25, 18); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;">Book Arvis</a>
         </div>
       </div>
     </div>
   </section>
+<section id="book-arvis" data-screen-label="Book Arvis" style="background: rgb(236, 228, 212); color: rgb(29, 25, 18); padding: clamp(70px, 10vw, 120px) clamp(20px, 6vw, 80px);">
+    <div style="max-width: 760px; margin: 0px auto;">
+      <div class="reveal" style="text-align:center;margin-bottom:36px;">
+        <div style="font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-deep, #a37f3b); margin-bottom: 16px;">Speaking &amp; Storytelling</div>
+        <h2 style="font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 600; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; margin: 0px 0px 16px;">Book Arvis for a Speaking Engagement</h2>
+        <p style="font-size: 17px; font-weight: 300; line-height: 1.7; color: rgb(76, 68, 54); margin: 0px;">Schools, libraries, festivals and community groups: tell Arvis about your event and he will get back to you.</p>
+      </div>
+      <form id="speak-form" class="reveal" novalidate style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+        <div><label for="sf-name" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Your name *</label><input id="sf-name" name="name" type="text" required style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;"></div>
+        <div><label for="sf-email" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Email *</label><input id="sf-email" name="email" type="email" required style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;"></div>
+        <div><label for="sf-org" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Organization</label><input id="sf-org" name="organization" type="text" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;"></div>
+        <div><label for="sf-date" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Preferred date</label><input id="sf-date" name="preferred_date" type="text" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;"></div>
+        <div><label for="sf-loc" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Location (city, state)</label><input id="sf-loc" name="location" type="text" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;"></div>
+        <div><label for="sf-aud" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Audience (age group, size)</label><input id="sf-aud" name="audience" type="text" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;"></div>
+        <div style="grid-column:1/-1;"><label for="sf-msg" style="display:block;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgb(76,68,54);margin-bottom:6px;">Tell us about the event</label><textarea id="sf-msg" name="message" rows="5" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(29,25,18,0.25);border-radius:4px;background:#fffdf8;color:rgb(29,25,18);font:inherit;font-size:16px;resize:vertical;"></textarea></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+        <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <button type="submit" class="scp0" style="padding:15px 34px;border:0;cursor:pointer;background:var(--accent, #c9a25a);color:rgb(22,19,15);font-size:13px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;">Send Inquiry</button>
+          <span id="sf-status" role="status" aria-live="polite" style="font-size:15px;color:rgb(76,68,54);"></span>
+        </div>
+        <p style="grid-column:1/-1;font-size:14px;color:rgb(110,100,82);margin:0;">Prefer email? Write to <a href="mailto:arvistheauthor@gmail.com?subject=Speaking%20Engagement%20Inquiry" style="color:var(--accent-deep, #a37f3b);">arvistheauthor@gmail.com</a>.</p>
+      </form>
+    </div>
+  </section>
+<script>
+(function(){
+  var f=document.getElementById('speak-form'); if(!f) return;
+  var s=document.getElementById('sf-status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.elements['_honey'].value) return;
+    var E=f.elements; var name=E['name'].value.trim(), email=E['email'].value.trim();
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ s.style.color='rgb(150,50,30)'; s.textContent='Please enter your name and a valid email.'; return; }
+    var data={_subject:'Speaking Engagement Inquiry - '+name,_template:'table',_captcha:'false',_replyto:email,
+      name:name,email:email,organization:E['organization'].value,preferred_date:E['preferred_date'].value,
+      location:E['location'].value,audience:E['audience'].value,message:E['message'].value};
+    var btn=f.querySelector('button'); btn.disabled=true; s.style.color='rgb(76,68,54)'; s.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/arvistheauthor@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){ if(x.ok && String(x.j.success)!=='false'){ f.reset(); s.style.color='rgb(40,100,50)'; s.textContent='Thank you. Your inquiry was sent to Arvis.'; } else { throw 0; } })
+      .catch(function(){ s.style.color='rgb(150,50,30)'; s.innerHTML='Sorry, that did not go through. Please email <a href="mailto:arvistheauthor@gmail.com?subject=Speaking%20Engagement%20Inquiry">arvistheauthor@gmail.com</a>.'; })
+      .finally(function(){ btn.disabled=false; });
+  });
+})();
+</script>
 <footer data-dc-tpl="105" style="background: rgb(16, 13, 10); padding: 44px clamp(20px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
     <div style="display: flex; align-items: center; gap: 12px;">
       <span style="width: 34px; height: 34px; border-radius: 50%; padding: 2px; box-sizing: border-box; border: 1px solid rgba(201, 162, 90, 0.6); flex: 0 0 auto;"><img src="/assets/img/arvis-boughman-avatar.jpg" alt="" width="28" height="28" style="display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: 0.9;"></span>
